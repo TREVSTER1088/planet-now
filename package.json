@@ -1,0 +1,12 @@
+{
+  "name": "planet-now",
+  "version": "1.0.0",
+  "description": "Live public data from around the world on one dashboard: cameras, aircraft, ships, earthquakes, red light violations and more.",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}
