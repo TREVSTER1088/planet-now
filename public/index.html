@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Public data from around the world on one page, updated as it is published.">
+  <title>Planet Now</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://unpkg.com/@fontsource-variable/public-sans@6.0.2/index.css">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.23.1/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <h1>Planet Now</h1>
+    <p>Public data from around the world, as it is published</p>
+    <p class="clock"><span id="clock"></span> UTC</p>
+    <p id="connection" role="status">Connecting</p>
+  </header>
+
+  <main>
+    <section id="figures" class="figures" aria-label="Key figures"></section>
+
+    <section class="map-section" aria-label="Map">
+      <div id="layers" class="layers" role="group" aria-label="Map layers"></div>
+      <div class="map-wrap">
+        <div id="map"></div>
+        <aside id="selected" class="selected" aria-live="polite" hidden></aside>
+      </div>
+    </section>
+
+    <section aria-labelledby="cameras-title">
+      <div class="heading">
+        <h2 id="cameras-title">Street cameras</h2>
+        <label>Place <select id="camera-place"><option value="">All places</option></select></label>
+        <button id="camera-more" type="button">Show other cameras</button>
+      </div>
+      <div id="wall" class="wall"></div>
+      <p class="note">Pictures load straight from each road agency and refresh every minute.</p>
+    </section>
+
+    <section id="red-lights" aria-labelledby="red-title">
+      <h2 id="red-title">Cars running red lights in Chicago</h2>
+      <div id="red-body" class="red"></div>
+    </section>
+
+    <div id="panels" class="panels"></div>
+
+    <section aria-labelledby="sources-title">
+      <h2 id="sources-title">Where the data comes from</h2>
+      <div class="scroll">
+        <table class="sources">
+          <thead><tr><th>Status</th><th>Data</th><th>Place</th><th>Publisher</th><th>Updated</th><th>Checked every</th></tr></thead>
+          <tbody id="sources"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="viewer" aria-label="Camera picture"></dialog>
+  <div id="tip" class="tip" role="tooltip" hidden></div>
+</body>
+</html>
